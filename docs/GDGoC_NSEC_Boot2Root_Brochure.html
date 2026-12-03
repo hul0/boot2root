@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Boot2Root: Four-Week Hands-On Cybersecurity Programme — GDGoC NSEC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /*
+     * Google Design Language — Borderless Clean Print Specification
+     * Sans-serif typography only, no borders, no social links,
+     * natural whitespace, subtle surfaces, sentence case.
+     */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none !important;
+      outline: none !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 16mm 12mm 16mm;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #202124;
+      font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 9pt;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    .page {
+      background-color: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      padding: 14mm 16mm 14mm 16mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.1);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        width: 100%;
+        min-height: auto;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: auto;
+    }
+
+    .brand-title {
+      font-size: 10.5pt;
+      font-weight: 500;
+      color: #202124;
+      letter-spacing: -0.1px;
+    }
+
+    .brand-subtitle {
+      font-size: 8pt;
+      color: #5f6368;
+    }
+
+    .header-tag {
+      font-size: 8pt;
+      color: #5f6368;
+      background: #f1f3f4;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: #5f6368;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 22pt;
+      font-weight: 500;
+      color: #202124;
+      line-height: 1.2;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 500;
+      color: #202124;
+      letter-spacing: -0.2px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 4px;
+    }
+
+    h4 {
+      font-size: 8.5pt;
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 4px;
+    }
+
+    p {
+      color: #3c4043;
+      margin-bottom: 10px;
+    }
+
+    .subtitle-lead {
+      font-size: 10pt;
+      color: #5f6368;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Borderless Surfaces */
+    .surface-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .surface-card-plain {
+      background: #ffffff;
+      padding: 6px 0;
+      margin-bottom: 12px;
+    }
+
+    /* Progression Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .grid-col {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .grid-col-step {
+      font-size: 8pt;
+      color: #1a73e8;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .grid-col-title {
+      font-size: 9.5pt;
+      font-weight: 500;
+      color: #202124;
+      margin-bottom: 3px;
+    }
+
+    .grid-col-desc {
+      font-size: 8pt;
+      color: #5f6368;
+      line-height: 1.35;
+    }
+
+    /* Borderless Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 8.5pt;
+    }
+
+    .data-table th {
+      background: #f1f3f4;
+      padding: 7px 10px;
+      text-align: left;
+      font-weight: 500;
+      color: #202124;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .data-table td {
+      padding: 7px 10px;
+      color: #3c4043;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .data-table td.label-cell {
+      width: 28%;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 4px;
+      font-size: 8pt;
+      color: #3c4043;
+      line-height: 1.4;
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #5f6368;
+    }
+
+    /* Two Columns */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Session Meta Tags */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 8pt;
+    }
+
+    .meta-item {
+      background: #f1f3f4;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #3c4043;
+    }
+
+    .meta-item strong {
+      color: #202124;
+      font-weight: 500;
+    }
+
+    .activity-panel {
+      background: #f1f3f4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 8pt;
+      color: #3c4043;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .activity-panel strong {
+      color: #202124;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= PAGE 1 ================= -->
+  <div class="page">
+    <header class="header">
+      <div class="brand-group">
+        <svg class="brand-logo" viewBox="0 0 121.13 58.61" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path fill="#ea4335"
+              d="M28.84,29.42l19.67-11.36c4.63-2.67,6.21-8.59,3.54-13.22C49.38,.21,43.46-1.38,38.83,1.3L4.84,20.92l24,8.5Z" />
+            <path fill="#4285f4"
+              d="M43.66,58.61c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L14.52,20.93c-4.63-2.67-10.55-1.09-13.22,3.54s-1.09,10.55,3.54,13.22l33.99,19.62c1.53,.88,3.19,1.3,4.83,1.3Z" />
+            <path fill="#fbbc04"
+              d="M77.47,58.61c1.64,0,3.31-.42,4.83-1.3l33.99-19.62-23.69-8.67-19.97,11.53c-4.63,2.67-6.21,8.59-3.54,13.22,1.78,3.1,5.04,4.84,8.38,4.84Z" />
+            <path fill="#34a853"
+              d="M111.44,38.99c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L82.3,1.31c-4.63-2.67-10.55-1.09-13.22,3.54-2.67,4.63-1.09,10.55,3.54,13.22l33.99,19.62c1.52,.88,3.19,1.3,4.83,1.3Z" />
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title">Google Developer Groups on Campus</div>
+          <div class="brand-subtitle">Netaji Subhash Engineering College</div>
+        </div>
+      </div>
+      <div class="header-tag">Event Programme</div>
+    </header>
+
+    <div>
+      <p style="font-size: 9pt; color: #1a73e8; font-weight: 500; margin-bottom: 4px;">Cybersecurity Series</p>
+      <h1>Boot2Root: 4-Week Hands-On Cybersecurity Programme</h1>
+      <p class="subtitle-lead">
+        A structured, beginner-friendly online learning initiative designed to introduce university students to
+        practical cybersecurity concepts, defensive principles, ethical research methodologies, and hands-on problem
+        solving.
+      </p>
+    </div>
+
+    <!-- 4 Progression Steps -->
+    <div class="grid-4">
+      <div class="grid-col">
+        <div class="grid-col-step">Week 1</div>
+        <div class="grid-col-title">Understand</div>
+        <div class="grid-col-desc">Security fundamentals, major domains, threat landscapes, and ethical guidelines.
+        </div>
+      </div>
+      <div class="grid-col">
+        <div class="grid-col-step">Week 2</div>
+        <div class="grid-col-title">Investigate</div>
+        <div class="grid-col-desc">Information gathering, OSINT frameworks, asset enumeration, and digital footprints.
+        </div>
+      </div>
+      <div class="grid-col">
+        <div class="grid-col-step">Week 3</div>
+        <div class="grid-col-title">Test</div>
+        <div class="grid-col-desc">Web application security, OWASP Top 10 vulnerabilities, and guided exploit labs.
+        </div>
+      </div>
+      <div class="grid-col">
+        <div class="grid-col-step">Week 4</div>
+        <div class="grid-col-title">Compete</div>
+        <div class="grid-col-desc">Bug bounty workflows, responsible reporting, and an individual Mini CTF competition.
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Configuration Table (Borderless) -->
+    <h2>Event Overview</h2>
+    <table class="data-table">
+      <tbody>
+        <tr>
+          <td class="label-cell">Organiser</td>
+          <td>Google Developer Groups on Campus (GDGoC), NSEC</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Eligibility</td>
+          <td>Open to undergraduate students from all colleges and disciplines</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Format</td>
+          <td>Online interactive sessions with guided hands-on sandbox labs</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Duration</td>
+          <td>4 weeks, with one session per week (2 to 3 hours per session)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Speakers</td>
+          <td>Four industry practitioners, researchers, and security specialists</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Final activity</td>
+          <td>Individual Mini Capture The Flag (CTF) competition</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Registration fee</td>
+          <td>Free of cost</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Prerequisites</td>
+          <td>Basic computer literacy. No prior cybersecurity experience is required.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Programme Objectives -->
+    <div class="surface-card">
+      <h3>Programme Objectives</h3>
+      <div class="two-columns" style="margin-bottom: 0;">
+        <ul class="clean-list">
+          <li>Introduce participants to practical cybersecurity domains and career pathways.</li>
+          <li>Provide structured exposure to Information Gathering, OSINT, and web security.</li>
+          <li>Provide hands-on exercises in safe, pre-configured training environments.</li>
+        </ul>
+        <ul class="clean-list">
+          <li>Connect students with experienced practitioners and security researchers.</li>
+          <li>Emphasize responsible disclosure, ethics, and legal authorization standards.</li>
+          <li>Encourage continuing engagement through community discussions and CTF practice.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>GDGoC NSEC &bull; Boot2Root Programme Brochure</div>
+      <div>Page 1 of 4</div>
+    </footer>
+  </div>
+
+
+  <!-- ================= PAGE 2 ================= -->
+  <div class="page">
+    <header class="header">
+      <div class="brand-group">
+        <svg class="brand-logo" viewBox="0 0 121.13 58.61" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path fill="#ea4335"
+              d="M28.84,29.42l19.67-11.36c4.63-2.67,6.21-8.59,3.54-13.22C49.38,.21,43.46-1.38,38.83,1.3L4.84,20.92l24,8.5Z" />
+            <path fill="#4285f4"
+              d="M43.66,58.61c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L14.52,20.93c-4.63-2.67-10.55-1.09-13.22,3.54s-1.09,10.55,3.54,13.22l33.99,19.62c1.53,.88,3.19,1.3,4.83,1.3Z" />
+            <path fill="#fbbc04"
+              d="M77.47,58.61c1.64,0,3.31-.42,4.83-1.3l33.99-19.62-23.69-8.67-19.97,11.53c-4.63,2.67-6.21,8.59-3.54,13.22,1.78,3.1,5.04,4.84,8.38,4.84Z" />
+            <path fill="#34a853"
+              d="M111.44,38.99c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L82.3,1.31c-4.63-2.67-10.55-1.09-13.22,3.54-2.67,4.63-1.09,10.55,3.54,13.22l33.99,19.62c1.52,.88,3.19,1.3,4.83,1.3Z" />
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title">Programme Structure & Schedule</div>
+          <div class="brand-subtitle">Google Developer Groups on Campus, NSEC</div>
+        </div>
+      </div>
+      <div class="header-tag">Curriculum</div>
+    </header>
+
+    <h2>Four-Week Curriculum Roadmap</h2>
+    <p style="color: #5f6368; font-size: 8.5pt; margin-bottom: 10px;">
+      The programme progresses systematically from foundational concepts to reconnaissance, web security, and
+      competitive capture the flag problem solving.
+    </p>
+
+    <!-- Borderless Roadmap Table -->
+    <table class="data-table" style="margin-bottom: 16px;">
+      <thead>
+        <tr>
+          <th style="width: 14%;">Timeline</th>
+          <th style="width: 34%;">Track & Core Topic</th>
+          <th style="width: 26%;">Speaker Profile</th>
+          <th>Practical Hands-On Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 500; color: #1a73e8;">Week 1</td>
+          <td><strong>Introduction to Cybersecurity</strong><br><span
+              style="font-size: 7.5pt; color: #5f6368;">Foundations, CIA triad, security domains, threat
+              landscapes</span></td>
+          <td style="font-size: 8pt; color: #5f6368;">Security Consultant, SOC Analyst, or Security Engineer</td>
+          <td style="font-size: 8pt;">Baseline system exposure identification</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500; color: #1e8e3e;">Week 2</td>
+          <td><strong>Information Gathering and OSINT</strong><br><span
+              style="font-size: 7.5pt; color: #5f6368;">Passive OSINT, search dorking, DNS logs, active recon,
+              OpSec</span></td>
+          <td style="font-size: 8pt; color: #5f6368;">OSINT Researcher, Penetration Tester, or Red Teamer</td>
+          <td style="font-size: 8pt;">Guided attack surface mapping & flag hunt</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500; color: #b06000;">Week 3</td>
+          <td><strong>Web Hacking & Application Security</strong><br><span
+              style="font-size: 7.5pt; color: #5f6368;">HTTP mechanics, OWASP Top 10, SQLi, XSS, Burp Suite</span></td>
+          <td style="font-size: 8pt; color: #5f6368;">Application Security Engineer or VAPT Specialist</td>
+          <td style="font-size: 8pt;">Vulnerable web lab exploit walkthrough</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500; color: #d93025;">Week 4</td>
+          <td><strong>Bug Bounty & Mini CTF</strong><br><span style="font-size: 7.5pt; color: #5f6368;">Responsible
+              disclosure, bug bounty workflows, live competition</span></td>
+          <td style="font-size: 8pt; color: #5f6368;">Bug Bounty Hunter or CTF Player</td>
+          <td style="font-size: 8pt;">24 Hours individual Mini CTF competition</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Standard Session Format -->
+    <h2>Standard Session Breakdown</h2>
+    <p style="color: #5f6368; font-size: 8.5pt; margin-bottom: 8px;">
+      Each regular session runs for approximately 120 minutes, structured to balance theoretical exposition with
+      hands-on practice.
+    </p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 30%;">Segment</th>
+          <th style="width: 18%;">Duration</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-weight: 500;">Welcome and introduction</td>
+          <td>10 minutes</td>
+          <td>Speaker background, session goals, and prerequisite checks.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Core presentation, part 1</td>
+          <td>25 minutes</td>
+          <td>Core concepts, theoretical models, and technical foundations.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Core presentation, part 2</td>
+          <td>20 minutes</td>
+          <td>Methodologies, case studies, and practical workflows.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Break and participant questions</td>
+          <td>10 minutes</td>
+          <td>Interactive questions, discussion, and concept clarification.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Live practical demonstration</td>
+          <td>25 minutes</td>
+          <td>Guided tool demonstration by the speaker in a demo environment.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Interactive guided activity</td>
+          <td>20 minutes</td>
+          <td>Supervised practical exercise for participants.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 500;">Weekly challenge and wrap-up</td>
+          <td>10 minutes</td>
+          <td>Challenge instructions, pre-reading resources, and closing.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="footer">
+      <div>GDGoC NSEC &bull; Boot2Root Programme Brochure</div>
+      <div>Page 2 of 4</div>
+    </footer>
+  </div>
+
+
+  <!-- ================= PAGE 3 ================= -->
+  <div class="page">
+    <header class="header">
+      <div class="brand-group">
+        <svg class="brand-logo" viewBox="0 0 121.13 58.61" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path fill="#ea4335"
+              d="M28.84,29.42l19.67-11.36c4.63-2.67,6.21-8.59,3.54-13.22C49.38,.21,43.46-1.38,38.83,1.3L4.84,20.92l24,8.5Z" />
+            <path fill="#4285f4"
+              d="M43.66,58.61c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L14.52,20.93c-4.63-2.67-10.55-1.09-13.22,3.54s-1.09,10.55,3.54,13.22l33.99,19.62c1.53,.88,3.19,1.3,4.83,1.3Z" />
+            <path fill="#fbbc04"
+              d="M77.47,58.61c1.64,0,3.31-.42,4.83-1.3l33.99-19.62-23.69-8.67-19.97,11.53c-4.63,2.67-6.21,8.59-3.54,13.22,1.78,3.1,5.04,4.84,8.38,4.84Z" />
+            <path fill="#34a853"
+              d="M111.44,38.99c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L82.3,1.31c-4.63-2.67-10.55-1.09-13.22,3.54-2.67,4.63-1.09,10.55,3.54,13.22l33.99,19.62c1.52,.88,3.19,1.3,4.83,1.3Z" />
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title">Session Plans: Weeks 1 and 2</div>
+          <div class="brand-subtitle">Google Developer Groups on Campus, NSEC</div>
+        </div>
+      </div>
+      <div class="header-tag">Session Syllabus</div>
+    </header>
+
+    <!-- Week 1 Details -->
+    <div class="surface-card" style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+        <h2>Week 1: Introduction to Cybersecurity</h2>
+        <span style="font-size: 8pt; color: #5f6368;">Session duration: 2 hours</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-item"><strong>Theme:</strong> Understanding the cybersecurity landscape</span>
+        <span class="meta-item"><strong>Speaker profile:</strong> Security Consultant, Security Engineer, or SOC
+          Analyst</span>
+        <span class="meta-item"><strong>Format:</strong> Online presentation and walkthrough</span>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <h4>Learning objectives</h4>
+          <ul class="clean-list">
+            <li>Explain what cybersecurity is and why it matters in modern computing.</li>
+            <li>Identify key domains: Application, Network, Endpoint, and Cloud Security.</li>
+            <li>Distinguish between Red Team, Blue Team, and Purple Team functions.</li>
+            <li>Recognise common threat vectors: phishing, credential compromise, and malware.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suggested topics</h4>
+          <ul class="clean-list">
+            <li>Core principles: Confidentiality, Integrity, and Availability (CIA Triad).</li>
+            <li>Cybersecurity career paths and professional certifications overview.</li>
+            <li>Introduction to the Linux command line and security utilities.</li>
+            <li>Ethics, responsible testing, and legal considerations in security research.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activity-panel">
+        <strong>Practical activity & challenge:</strong> Scoped target reconnaissance against a pre-staged sandbox
+        environment. Participants review public-facing details, verify service availability, and complete a knowledge
+        check quiz with sample artifact analysis.
+      </div>
+    </div>
+
+    <!-- Week 2 Details -->
+    <div class="surface-card" style="margin-bottom: 0;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+        <h2>Week 2: Information Gathering and OSINT</h2>
+        <span style="font-size: 8pt; color: #5f6368;">Session duration: 2 hours</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-item"><strong>Theme:</strong> Attack surface reconnaissance: passive intelligence and active
+          enumeration</span>
+        <span class="meta-item"><strong>Speaker profile:</strong> OSINT Specialist, Penetration Tester, or Red Team
+          Engineer</span>
+        <span class="meta-item"><strong>Format:</strong> Methodology review and lab drill</span>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <h4>Learning objectives</h4>
+          <ul class="clean-list">
+            <li>Position Information Gathering in penetration testing methodologies and the Cyber Kill Chain.</li>
+            <li>Distinguish between passive reconnaissance (non-intrusive / OSINT) and active reconnaissance.</li>
+            <li>Use search operators (Google Dorking) and code searches (GitHub) to find exposed assets.</li>
+            <li>Extract and inspect document metadata using utilities such as ExifTool.</li>
+            <li>Map domain infrastructure using DNS records, WHOIS, and Certificate Transparency logs.</li>
+            <li>Understand active enumeration principles (host discovery, port scanning, and service versioning).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suggested topics</h4>
+          <ul class="clean-list">
+            <li><strong>Passive reconnaissance & OSINT:</strong> Search syntax, public code auditing, historical
+              archives, and digital footprints.</li>
+            <li><strong>Infrastructure intelligence:</strong> WHOIS lookups, DNS record analysis, and Certificate
+              Transparency logs via crt.sh.</li>
+            <li><strong>Metadata investigation:</strong> Extracting document author information and software versions.
+            </li>
+            <li><strong>Active reconnaissance:</strong> TCP/UDP port states, Nmap scan types, service banner grabbing,
+              and web technology profiling.</li>
+            <li><strong>Operational security:</strong> Legal boundaries, rules of engagement, and ethical constraints.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activity-panel">
+        <strong>Practical activity & challenge:</strong> Guided attack surface mapping on a fictional organization
+        ("Nexus Global Tech"). Participants locate flags in DNS TXT records, analyze document metadata, perform a scoped
+        scan against a sandbox host, and submit a one-page intelligence summary.
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>GDGoC NSEC &bull; Boot2Root Programme Brochure</div>
+      <div>Page 3 of 4</div>
+    </footer>
+  </div>
+
+
+  <!-- ================= PAGE 4 ================= -->
+  <div class="page">
+    <header class="header">
+      <div class="brand-group">
+        <svg class="brand-logo" viewBox="0 0 121.13 58.61" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path fill="#ea4335"
+              d="M28.84,29.42l19.67-11.36c4.63-2.67,6.21-8.59,3.54-13.22C49.38,.21,43.46-1.38,38.83,1.3L4.84,20.92l24,8.5Z" />
+            <path fill="#4285f4"
+              d="M43.66,58.61c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L14.52,20.93c-4.63-2.67-10.55-1.09-13.22,3.54s-1.09,10.55,3.54,13.22l33.99,19.62c1.53,.88,3.19,1.3,4.83,1.3Z" />
+            <path fill="#fbbc04"
+              d="M77.47,58.61c1.64,0,3.31-.42,4.83-1.3l33.99-19.62-23.69-8.67-19.97,11.53c-4.63,2.67-6.21,8.59-3.54,13.22,1.78,3.1,5.04,4.84,8.38,4.84Z" />
+            <path fill="#34a853"
+              d="M111.44,38.99c3.34,0,6.6-1.74,8.39-4.84,2.67-4.63,1.09-10.55-3.54-13.22L82.3,1.31c-4.63-2.67-10.55-1.09-13.22,3.54-2.67,4.63-1.09,10.55,3.54,13.22l33.99,19.62c1.52,.88,3.19,1.3,4.83,1.3Z" />
+          </g>
+        </svg>
+        <div>
+          <div class="brand-title">Session Plans: Weeks 3 and 4</div>
+          <div class="brand-subtitle">Google Developer Groups on Campus, NSEC</div>
+        </div>
+      </div>
+      <div class="header-tag">Session Syllabus</div>
+    </header>
+
+    <!-- Week 3 Details -->
+    <div class="surface-card" style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+        <h2>Week 3: Web Hacking and Application Security</h2>
+        <span style="font-size: 8pt; color: #5f6368;">Session duration: 2 hours</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-item"><strong>Theme:</strong> Understanding and testing web application security</span>
+        <span class="meta-item"><strong>Speaker profile:</strong> Application Security Engineer or VAPT
+          Specialist</span>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <h4>Learning objectives</h4>
+          <ul class="clean-list">
+            <li>Explain the basic request-response architecture of web applications.</li>
+            <li>Understand common vulnerabilities through the OWASP Top 10 framework.</li>
+            <li>Recognise input validation flaws: SQL Injection (SQLi) and Cross-Site Scripting (XSS).</li>
+            <li>Intercept and inspect HTTP traffic using tools such as Burp Suite.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suggested topics</h4>
+          <ul class="clean-list">
+            <li>HTTP methods, request and response headers, cookies, and sessions.</li>
+            <li>SQL Injection mechanics: authentication bypass and parameterized defenses.</li>
+            <li>Cross-Site Scripting (XSS): reflected, stored, and contextual output encoding.</li>
+            <li>Broken access control and Insecure Direct Object References (IDOR).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activity-panel">
+        <strong>Practical activity & challenge:</strong> Hands-on walkthrough in a containerized vulnerable application
+        (e.g. OWASP Juice Shop). Participants intercept requests, identify validation flaws, and complete three targeted
+        challenge tasks.
+      </div>
+    </div>
+
+    <!-- Week 4 Details -->
+    <div class="surface-card" style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+        <h2>Week 4: Bug Bounty Fundamentals and Mini CTF</h2>
+        <span style="font-size: 8pt; color: #5f6368;">Session duration: 2.5 hours</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-item"><strong>Theme:</strong> From security learning to practical problem-solving</span>
+        <span class="meta-item"><strong>Speaker profile:</strong> Bug Bounty Hunter or CTF Player</span>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <h4>Learning objectives</h4>
+          <ul class="clean-list">
+            <li>Understand how bug bounty platforms operate and review program policies.</li>
+            <li>Differentiate between in-scope and out-of-scope assets and respect safe harbor rules.</li>
+            <li>Write clear, reproducible vulnerability reports with steps to reproduce and impact analysis.</li>
+            <li>Apply problem-solving strategies in a competitive Capture The Flag environment.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Suggested topics</h4>
+          <ul class="clean-list">
+            <li>Introduction to bug bounty ecosystems and researcher workflows.</li>
+            <li>Responsible disclosure etiquette and communication with security teams.</li>
+            <li>Jeopardy-style CTF formats, scoring systems, and common challenge categories.</li>
+            <li>Recommended resources and roadmaps for continuing self-study.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activity-panel">
+        <strong>Capstone Mini CTF (24 Hours, Online):</strong> Individual Jeopardy CTF hosted on a dedicated platform.
+        Participants solve practical challenges across reconnaissance, web security, digital forensics etc. Live
+        scoreboard and winner recognition.
+      </div>
+    </div>
+
+    <!-- Clean Informational Box (No URLs or Social Links) -->
+    <div class="surface-card" style="margin-bottom: 0;">
+      <h3 style="margin-bottom: 2px;">Programme Enrolment & Participation</h3>
+      <p style="font-size: 8pt; color: #5f6368; margin-bottom: 0;">
+        Registration is free for all enrolled university students. All session details, technical prerequisites, and
+        guided sandbox access are shared directly through official chapter announcements prior to each weekly module.
+      </p>
+    </div>
+
+    <footer class="footer">
+      <div>GDGoC NSEC &bull; Boot2Root Programme Brochure</div>
+      <div>Page 4 of 4</div>
+    </footer>
+  </div>
+
+</body>
+
+</html>
