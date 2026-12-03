@@ -15,6 +15,8 @@ import { GoogleAccentBar } from "@/components/landing/google-accent-bar"
 import { MiniCtfIllustrationSvg } from "@/components/landing/google-illustrations"
 import { GsapLandingWrapper } from "@/components/landing/gsap-landing-wrapper"
 import { InteractiveRoadmap } from "@/components/landing/interactive-roadmap"
+import { PartnersLogoLoop } from "@/components/landing/partners-logo-loop"
+import { SpeakersSection } from "@/components/landing/speakers-section"
 import { StatsBento } from "@/components/landing/stats-bento"
 import { PublicFooter } from "@/components/layout/public-footer"
 import { PublicHeader } from "@/components/layout/public-header"
@@ -132,6 +134,9 @@ export default async function HomePage() {
               </div>
             </div>
           </section>
+
+          {/* Partners LogoLoop Strip */}
+          <PartnersLogoLoop />
 
           {/* 2. Programme Overview Bento (ReactBits CountUp + SpotlightCard) */}
           <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -311,7 +316,7 @@ export default async function HomePage() {
           <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
             <div className="reveal-card mb-8 flex flex-col gap-2">
               <h2 className="text-2xl font-medium tracking-tight text-foreground">
-                Speaker profiles
+                Seminar speakers
               </h2>
               <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
                 Four industry practitioners, researchers, and security
@@ -320,21 +325,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {weeks.map((week) => (
-                <Card key={week.weekNumber} className="reveal-card">
-                  <CardHeader>
-                    <Badge variant="secondary" className="w-fit">
-                      Week {week.weekNumber}
-                    </Badge>
-                    <CardTitle className="text-base">
-                      {week.speakerProfile}
-                    </CardTitle>
-                    <CardDescription>{week.title}</CardDescription>
-                  </CardHeader>
-                </Card>
-              ))}
-            </div>
+            <SpeakersSection />
           </section>
 
           {/* 7. Final Mini CTF Introduction */}

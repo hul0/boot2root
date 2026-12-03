@@ -1,8 +1,10 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app"
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type Auth,
 } from "firebase/auth"
@@ -41,11 +43,28 @@ export function getClientAuth(): Auth {
   return getAuth(getClientApp())
 }
 
-export async function signInWithGooglePopup(): Promise<string> {
-  const auth = getClientAuth()
+function createGoogleProvider(): GoogleAuthProvider {
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: "select_account" })
-  const credential = await signInWithPopup(auth, provider)
+  return provider
+}
+
+export async function signInWithGooglePopup(): Promise<string> {
+  const auth = getClientAuth()
+  const credential = await signInWithPopup(auth, createGoogleProvider())
+  return credential.user.getIdToken(true)
+}
+
+export async function signInWithGoogleRedirect(): Promise<void> {
+  const auth = getClientAuth()
+  await signInWithRedirect(auth, createGoogleProvider())
+}
+
+export async function consumeGoogleRedirectResult(): Promise<string | null> {
+  if (!isFirebaseClientConfigured()) return null
+  const auth = getClientAuth()
+  const credential = await getRedirectResult(auth)
+  if (!credential) return null
   return credential.user.getIdToken(true)
 }
 

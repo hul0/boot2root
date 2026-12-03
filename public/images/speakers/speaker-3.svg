@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" fill="none">
+  <rect width="600" height="750" fill="#FEF7E0"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#FEEFC3" stroke-width="1.5" opacity="0.85">
+    <line x1="0" y1="150" x2="600" y2="150"/>
+    <line x1="0" y1="300" x2="600" y2="300"/>
+    <line x1="0" y1="450" x2="600" y2="450"/>
+    <line x1="150" y1="0" x2="150" y2="750"/>
+    <line x1="300" y1="0" x2="300" y2="750"/>
+    <line x1="450" y1="0" x2="450" y2="750"/>
+  </g>
+
+  <!-- Soft Material tonal backdrop shapes -->
+  <circle cx="485" cy="125" r="145" fill="#FEEFC3"/>
+  <circle cx="105" cy="590" r="165" fill="#FEEFC3"/>
+  <circle cx="300" cy="340" r="195" fill="#FFFFFF" stroke="#FEEFC3" stroke-width="3"/>
+
+  <!-- Minimalist editorial portrait silhouette -->
+  <g>
+    <!-- Shoulders / Coat -->
+    <path d="M135 555 C135 452, 205 405, 300 405 C395 405, 465 452, 465 555 L465 610 L135 610 Z" fill="#FBBC05"/>
+    <!-- Shirt / Lapel -->
+    <path d="M242 408 L300 488 L358 408 Z" fill="#FFFFFF"/>
+    <path d="M276 436 L300 488 L324 436 Z" fill="#B06000" opacity="0.2"/>
+    <!-- Neck -->
+    <rect x="272" y="346" width="56" height="72" rx="28" fill="#202124"/>
+    <!-- Head -->
+    <circle cx="300" cy="285" r="76" fill="#202124"/>
+    <!-- Subtle studio highlight on hair/crown -->
+    <path d="M248 250 C262 222, 294 214, 330 224" stroke="#FEEFC3" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Clean Speaker TBD Pill -->
+  <g transform="translate(180, 566)">
+    <rect width="240" height="46" rx="23" fill="#FFFFFF" stroke="#FEEFC3" stroke-width="2"/>
+    <circle cx="28" cy="23" r="6" fill="#FBBC05"/>
+    <text x="132" y="29" text-anchor="middle" font-family="Google Sans, Roboto, Arial, sans-serif" font-size="16" font-weight="500" fill="#202124">
+      Week 3 · Speaker TBD
+    </text>
+  </g>
+</svg>
