@@ -1,15 +1,27 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Roboto } from "next/font/google"
+
+import { ThemeProvider } from "@/components/theme-provider"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: "Boot2Root | GDGoC NSEC",
+    template: "%s | Boot2Root — GDGoC NSEC",
+  },
+  description:
+    "Four-week hands-on cybersecurity programme organised by Google Developer Groups on Campus (GDGoC), Netaji Subhash Engineering College.",
+}
 
 export default function RootLayout({
   children,
@@ -20,10 +32,24 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased font-sans", roboto.variable)}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap"
+        />
+      </head>
+      <body className="min-h-screen bg-background text-foreground">
+        <ThemeProvider>
+          <TooltipProvider>{children}</TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
