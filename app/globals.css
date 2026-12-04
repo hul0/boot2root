@@ -152,3 +152,66 @@
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes b2r-wave-left {
+  0%,
+  100% {
+    transform: skewY(-3.5deg) translateY(-1.2px);
+  }
+  50% {
+    transform: skewY(3.5deg) translateY(1.2px);
+  }
+}
+
+@keyframes b2r-wave-right {
+  0%,
+  100% {
+    transform: skewY(5.5deg) translateY(2px) scaleX(0.95);
+  }
+  50% {
+    transform: skewY(-4.5deg) translateY(-1.8px) scaleX(1);
+  }
+}
+
+@keyframes b2r-pixel-drift {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(4px, -3px);
+    opacity: 0.72;
+  }
+}
+
+.b2r-flag-left {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: b2r-wave-left 2.2s ease-in-out infinite;
+}
+
+.b2r-flag-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: b2r-wave-right 2.2s ease-in-out -0.35s infinite;
+}
+
+.b2r-pixel-green {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: b2r-pixel-drift 2.4s ease-in-out -0.2s infinite;
+}
+
+.b2r-pixel-blue {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: b2r-pixel-drift 2.4s ease-in-out -0.7s infinite;
+}
+
+.b2r-flag-svg:hover .b2r-flag-left,
+.b2r-flag-svg:hover .b2r-flag-right,
+.b2r-flag-svg:hover .b2r-pixel-green,
+.b2r-flag-svg:hover .b2r-pixel-blue {
+  animation-duration: 1.1s;
+}

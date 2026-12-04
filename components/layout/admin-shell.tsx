@@ -9,6 +9,7 @@ import {
   Calendar,
   ClipboardList,
   Flag,
+  Handshake,
   LayoutDashboard,
   Menu,
   ScrollText,
@@ -17,7 +18,7 @@ import {
   Users,
 } from "lucide-react"
 
-import { GdgocLogo } from "@/components/brand/gdgoc-logo"
+import { Boot2RootFlagIcon } from "@/components/brand/boot2root-flag-icon"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
@@ -37,6 +38,7 @@ const ADMIN_LINKS = [
   { href: "/admin/submissions", label: "Submissions", icon: ClipboardList },
   { href: "/admin/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/admin/announcements", label: "Announcements", icon: Bell },
+  { href: "/admin/sponsors", label: "Sponsors", icon: Handshake },
   { href: "/admin/settings", label: "Settings & roles", icon: Settings },
   { href: "/admin/audit-logs", label: "Audit logs", icon: ScrollText },
 ] as const
@@ -118,8 +120,8 @@ export function AdminShell({
               </SheetTrigger>
               <SheetContent side="left" className="w-72">
                 <SheetHeader>
-                  <SheetTitle className="flex items-center gap-2.5 text-left">
-                    <GdgocLogo className="h-5" />
+                  <SheetTitle className="flex items-center gap-2 text-left">
+                    <Boot2RootFlagIcon className="size-7" />
                     <span>Organizer admin</span>
                   </SheetTitle>
                 </SheetHeader>
@@ -129,11 +131,11 @@ export function AdminShell({
               </SheetContent>
             </Sheet>
 
-            <Link href="/admin" className="flex items-center gap-3">
-              <GdgocLogo className="h-5" />
+            <Link href="/admin" className="flex items-center gap-2.5">
+              <Boot2RootFlagIcon className="size-8" />
               <div className="flex flex-col">
                 <span className="text-sm font-medium leading-tight text-foreground">
-                  Boot2Root Admin
+                  boot<span className="text-[#4285f4]">2</span>root Admin
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {isAdmin ? "Administrator" : "Organizer"} · {userEmail}

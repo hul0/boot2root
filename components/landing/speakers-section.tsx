@@ -22,9 +22,12 @@ export function SpeakersSection() {
     mounted && resolvedTheme === "dark" ? "dark" : "light"
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
       {SEMINAR_SPEAKERS.map((speaker) => (
-        <div key={speaker.id} className="reveal-card flex justify-center">
+        <div
+          key={speaker.id}
+          className="reveal-card flex min-w-0 justify-center"
+        >
           <ProfileCard
             avatarUrl={speaker.avatarUrl}
             miniAvatarUrl={speaker.avatarUrl}
@@ -34,9 +37,9 @@ export function SpeakersSection() {
             status={speaker.status}
             statusColor={speaker.statusColor}
             theme={themeMode}
-            contactText="View syllabus"
+            contactText="Connect"
             onContactClick={() => router.push("/programme")}
-            className="w-full max-w-[300px]"
+            className="w-full! max-w-[320px]"
           />
         </div>
       ))}

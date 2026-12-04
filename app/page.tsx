@@ -1,15 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  Flag,
-  Layers,
-} from "lucide-react"
+import { ArrowRight, Award, BookOpen, Calendar, Flag } from "lucide-react"
 
+import { Boot2RootFlagIcon } from "@/components/brand/boot2root-flag-icon"
 import { GdgocLogo } from "@/components/brand/gdgoc-logo"
 import { GoogleAccentBar } from "@/components/landing/google-accent-bar"
 import { MiniCtfIllustrationSvg } from "@/components/landing/google-illustrations"
@@ -35,65 +28,74 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import {
-  OFFICIAL_FAQS,
-  SESSION_BREAKDOWN,
-} from "@/lib/content/brochure"
+import { OFFICIAL_FAQS } from "@/lib/content/brochure"
 import {
   getPublicMiniCtfInfo,
   getPublicProgrammeWeeks,
   getPublicSessions,
 } from "@/lib/db/queries/public"
+import { getApprovedSponsors } from "@/lib/db/queries/sponsors"
 import { formatSessionDate, formatSessionTime } from "@/lib/time"
 
 export const dynamic = "force-dynamic"
 
-const SEGMENT_DOT_COLORS = [
-  "bg-[#4285f4]",
-  "bg-[#ea4335]",
-  "bg-[#fbbc05]",
-  "bg-[#34a853]",
-  "bg-[#4285f4]",
-  "bg-[#34a853]",
-  "bg-[#ea4335]",
-] as const
-
 export default async function HomePage() {
-  const [weeks, sessions, miniCtf] = await Promise.all([
+  const [weeks, sessions, miniCtf, sponsors] = await Promise.all([
     getPublicProgrammeWeeks(),
     getPublicSessions(),
     getPublicMiniCtfInfo(),
+    getApprovedSponsors(),
   ])
+
+  const nextSession = sessions[0] ?? null
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationEvent",
+    name: "Boot2Root: Four-Week Hands-On Cybersecurity Programme",
+    description:
+      "A four-week beginner-friendly cybersecurity programme organised by Google Developer Groups on Campus (GDGoC), Netaji Subhash Engineering College.",
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    isAccessibleForFree: true,
+    organizer: {
+      "@type": "Organization",
+      name: "Google Developer Groups on Campus (GDGoC), Netaji Subhash Engineering College",
+    },
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PublicHeader />
 
       <GsapLandingWrapper>
         <main className="flex-1">
-          {/* 1. Hero Section */}
+          {/* 1. Hero Section + Partners LogoLoop */}
           <section className="border-b bg-card">
             <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
               <div className="grid items-center gap-10 lg:grid-cols-12">
-                <div className="flex flex-col gap-6 lg:col-span-7">
+                <div className="flex flex-col gap-5 lg:col-span-7">
                   <div className="hero-stagger flex flex-wrap items-center gap-2">
                     <Badge variant="secondary" className="gap-1.5 px-3 py-1">
+                      <Boot2RootFlagIcon className="size-5" />
+                      boot2root
+                    </Badge>
+                    <Badge variant="outline" className="gap-1.5 px-3 py-1">
                       <GdgocLogo className="h-3.5" />
                       GDGoC NSEC
                     </Badge>
-                    <Badge variant="outline">Four-week programme</Badge>
-                    <Badge variant="outline">Free for undergraduates</Badge>
                   </div>
 
                   <h1 className="hero-stagger text-3xl font-medium tracking-tight text-foreground sm:text-5xl sm:leading-[1.12]">
                     Your first step into cybersecurity.
                   </h1>
 
-                  <p className="hero-stagger max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                    Learn the fundamentals, investigate digital footprints,
-                    explore web security, and put your skills to the test
-                    through a four-week hands-on programme organised by Google
-                    Developer Groups on Campus (GDGoC), NSEC.
+                  <p className="hero-stagger max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                    A four-week hands-on programme covering fundamentals, OSINT,
+                    web security, and a capstone Mini CTF.
                   </p>
 
                   <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
@@ -135,42 +137,39 @@ export default async function HomePage() {
             </div>
           </section>
 
-          {/* Partners LogoLoop Strip */}
-          <PartnersLogoLoop />
+          <PartnersLogoLoop sponsors={sponsors} />
 
-          {/* 2. Programme Overview Bento (ReactBits CountUp + SpotlightCard) */}
+          {/* 2. Programme Overview Bento */}
           <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <div className="reveal-card mb-8 flex flex-col gap-2">
+            <div className="reveal-card mb-8 flex flex-col gap-1.5">
               <h2 className="text-2xl font-medium tracking-tight text-foreground">
                 Programme overview
               </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Designed for beginners with basic computer literacy and no prior
-                cybersecurity experience required.
+              <p className="text-sm text-muted-foreground sm:text-base">
+                No prior cybersecurity experience required.
               </p>
             </div>
 
             <StatsBento miniCtfHours={miniCtf.durationHours} />
           </section>
 
-          {/* 3. Interactive Four-Week Curriculum Showcase */}
+          {/* 3. Four-Week Curriculum */}
           <section className="border-y bg-card">
             <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
               <div className="reveal-card mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <h2 className="text-2xl font-medium tracking-tight text-foreground">
                     Four-week curriculum
                   </h2>
-                  <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    Select any week below to preview its learning objectives,
-                    practical sandbox activity, and speaker profile.
+                  <p className="text-sm text-muted-foreground sm:text-base">
+                    Click any week to view its full syllabus and sandbox lab.
                   </p>
                 </div>
                 <Link
                   href="/programme"
                   className={buttonVariants({ variant: "outline", size: "sm" })}
                 >
-                  View full syllabus
+                  Full syllabus
                 </Link>
               </div>
 
@@ -178,219 +177,104 @@ export default async function HomePage() {
             </div>
           </section>
 
-          {/* 4. What Participants Will Learn & Session Structure */}
+          {/* 4. Seminar Speakers */}
           <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div className="reveal-card flex flex-col gap-4">
-                <h2 className="text-2xl font-medium tracking-tight text-foreground">
-                  What participants will learn
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Each week balances conceptual foundations with guided sandbox
-                  exercises so beginners build real practical confidence.
-                </p>
-                <ul className="flex flex-col gap-3 pt-2">
-                  {[
-                    "Practical cybersecurity domains, defensive concepts, and career pathways.",
-                    "Passive intelligence gathering, OSINT methodologies, and DNS/WHOIS analysis.",
-                    "Web application request-response mechanics, OWASP Top 10 flaws, and Burp Suite.",
-                    "Responsible disclosure, bug bounty program policies, and Jeopardy-style CTF workflows.",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 rounded-xl border bg-card p-3.5 text-sm"
-                    >
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#34a853]" />
-                      <span className="text-foreground">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Card className="reveal-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <Layers className="size-4 text-primary" />
-                    Standard 2-hour session structure
-                  </CardTitle>
-                  <CardDescription>
-                    How each weekly online session is structured to pair theory
-                    with hands-on practice.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-col gap-3">
-                    {SESSION_BREAKDOWN.map((seg, idx) => (
-                      <div
-                        key={seg.segment}
-                        className="flex items-start justify-between gap-4 border-b pb-2.5 last:border-b-0 last:pb-0"
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <span
-                            className={`mt-1.5 size-2 shrink-0 rounded-full ${SEGMENT_DOT_COLORS[idx % SEGMENT_DOT_COLORS.length]}`}
-                          />
-                          <div className="flex flex-col gap-0.5">
-                            <span className="text-sm font-medium text-foreground">
-                              {seg.segment}
-                            </span>
-                            <span className="text-xs text-muted-foreground">
-                              {seg.description}
-                            </span>
-                          </div>
-                        </div>
-                        <Badge variant="secondary" className="shrink-0">
-                          {seg.duration}
-                        </Badge>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </section>
-
-          {/* 5. Session & Webinar Information */}
-          <section className="border-y bg-card">
-            <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-              <div className="reveal-card mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div className="flex flex-col gap-2">
-                  <h2 className="text-2xl font-medium tracking-tight text-foreground">
-                    Session and webinar schedule
-                  </h2>
-                  <p className="text-sm text-muted-foreground sm:text-base">
-                    All session times are displayed in India Standard Time
-                    (Asia/Kolkata). Private meeting links are shared
-                    exclusively inside the participant portal.
-                  </p>
-                </div>
-                <Link
-                  href="/schedule"
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
-                >
-                  View full schedule
-                </Link>
-              </div>
-
-              {sessions.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-2">
-                  {sessions.slice(0, 4).map((session) => (
-                    <Card key={session.id} className="reveal-card">
-                      <CardHeader>
-                        <div className="flex items-center justify-between gap-2">
-                          <Badge variant="secondary">
-                            Week {session.weekNumber}
-                          </Badge>
-                          <Badge variant="outline">{session.status}</Badge>
-                        </div>
-                        <CardTitle className="text-lg">
-                          {session.title}
-                        </CardTitle>
-                        <CardDescription>
-                          {formatSessionDate(session.startsAt)} ·{" "}
-                          {formatSessionTime(session.startsAt)} ·{" "}
-                          {session.platform}
-                        </CardDescription>
-                      </CardHeader>
-                    </Card>
-                  ))}
-                </div>
-              ) : (
-                <Card className="reveal-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base">
-                      <Calendar className="size-4 text-primary" />
-                      Session dates are being finalized
-                    </CardTitle>
-                    <CardDescription>
-                      Organizers publish confirmed session dates, speakers, and
-                      webinar access links here and in your participant
-                      dashboard prior to each weekly module.
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              )}
-            </div>
-          </section>
-
-          {/* 6. Speaker Section */}
-          <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <div className="reveal-card mb-8 flex flex-col gap-2">
+            <div className="reveal-card mb-8 flex flex-col gap-1.5">
               <h2 className="text-2xl font-medium tracking-tight text-foreground">
                 Seminar speakers
               </h2>
-              <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-                Four industry practitioners, researchers, and security
-                specialists guide participants across each week of the
-                programme.
+              <p className="text-sm text-muted-foreground sm:text-base">
+                Industry practitioners guiding each weekly session.
               </p>
             </div>
 
             <SpeakersSection />
           </section>
 
-          {/* 7. Final Mini CTF Introduction */}
+          {/* 5. Mini CTF & Schedule Highlight */}
           <section className="border-y bg-card">
             <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-              <Card className="reveal-card overflow-hidden">
-                <div className="grid items-center gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-7">
-                    <CardHeader>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="secondary">Capstone competition</Badge>
-                        <Badge variant="outline">
-                          {miniCtf.durationHours} hours · Online
-                        </Badge>
+              <div className="grid gap-6 lg:grid-cols-12">
+                <Card className="reveal-card overflow-hidden lg:col-span-8">
+                  <div className="grid items-center gap-6 sm:grid-cols-12">
+                    <div className="sm:col-span-7">
+                      <CardHeader>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="secondary">Week 4 capstone</Badge>
+                          <Badge variant="outline">
+                            {miniCtf.durationHours}h · CTFd
+                          </Badge>
+                        </div>
+                        <CardTitle className="flex items-center gap-2 pt-1 text-xl">
+                          <Flag className="size-4 text-primary" />
+                          {miniCtf.title}
+                        </CardTitle>
+                        <CardDescription className="text-sm leading-relaxed">
+                          Individual Jeopardy-style competition with a live
+                          scoreboard and winner recognition.
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="flex flex-wrap gap-2">
+                        {miniCtf.categories.map((cat) => (
+                          <Badge key={cat} variant="outline">
+                            {cat}
+                          </Badge>
+                        ))}
+                      </CardContent>
+                    </div>
+                    <div className="p-5 pt-0 sm:col-span-5 sm:pt-5">
+                      <div className="overflow-hidden rounded-xl border">
+                        <MiniCtfIllustrationSvg />
                       </div>
-                      <CardTitle className="flex items-center gap-2 pt-1 text-2xl">
-                        <Flag className="size-5 text-primary" />
-                        {miniCtf.title}
-                      </CardTitle>
-                      <CardDescription className="max-w-2xl text-sm leading-relaxed sm:text-base">
-                        In Week 4, participants apply what they learned in an{" "}
-                        {miniCtf.format.toLowerCase()} hosted on a dedicated
-                        CTFd platform, featuring a live scoreboard and winner
-                        recognition.
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="flex flex-wrap items-center gap-2">
-                      {miniCtf.categories.map((cat) => (
-                        <Badge key={cat} variant="outline">
-                          {cat}
-                        </Badge>
-                      ))}
-                    </CardContent>
-                  </div>
-                  <div className="p-6 pt-0 lg:col-span-5 lg:pt-6">
-                    <div className="overflow-hidden rounded-xl border">
-                      <MiniCtfIllustrationSvg />
                     </div>
                   </div>
-                </div>
-              </Card>
+                </Card>
+
+                <Card className="reveal-card flex flex-col justify-between lg:col-span-4">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-lg">
+                      <Calendar className="size-4 text-primary" />
+                      Live schedule
+                    </CardTitle>
+                    <CardDescription>
+                      {nextSession
+                        ? `Next: ${nextSession.title} (${formatSessionDate(nextSession.startsAt)} · ${formatSessionTime(nextSession.startsAt)} IST)`
+                        : "Confirmed session dates and webinar links are published in the participant portal."}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Link
+                      href="/schedule"
+                      className={buttonVariants({
+                        variant: "outline",
+                        size: "sm",
+                      })}
+                    >
+                      View schedule
+                      <ArrowRight data-icon="inline-end" />
+                    </Link>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </section>
 
-          {/* 8. FAQ Preview */}
+          {/* 6. Short FAQ + Organizer CTA */}
           <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <div className="reveal-card mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="flex flex-col gap-2">
-                <h2 className="text-2xl font-medium tracking-tight text-foreground">
-                  Frequently asked questions
-                </h2>
-                <p className="text-sm text-muted-foreground sm:text-base">
-                  Everything you need to know before getting started.
-                </p>
-              </div>
+            <div className="reveal-card mb-6 flex items-end justify-between gap-4">
+              <h2 className="text-2xl font-medium tracking-tight text-foreground">
+                Frequently asked questions
+              </h2>
               <Link
                 href="/faq"
                 className={buttonVariants({ variant: "outline", size: "sm" })}
               >
-                View all FAQs
+                All FAQs
               </Link>
             </div>
 
-            <Accordion className="reveal-card w-full rounded-2xl border bg-card px-6">
-              {OFFICIAL_FAQS.slice(0, 4).map((faq, index) => (
+            <Accordion className="reveal-card mb-12 w-full rounded-2xl border bg-card px-6">
+              {OFFICIAL_FAQS.slice(0, 3).map((faq, index) => (
                 <AccordionItem key={faq.question} value={`faq-${index}`}>
                   <AccordionTrigger className="text-left text-sm font-medium sm:text-base">
                     {faq.question}
@@ -401,55 +285,49 @@ export default async function HomePage() {
                 </AccordionItem>
               ))}
             </Accordion>
-          </section>
 
-          {/* 9. Organizer Information with Community Banner */}
-          <section className="border-t bg-card">
-            <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-              <div className="reveal-card overflow-hidden rounded-2xl border bg-background">
-                <GoogleAccentBar className="rounded-none" />
-                <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12">
-                  <div className="flex flex-col gap-3 lg:col-span-7">
-                    <div className="flex items-center gap-2 text-sm font-medium text-primary">
-                      <Award className="size-4" />
-                      Organised by GDGoC NSEC
-                    </div>
-                    <h2 className="text-xl font-medium text-foreground sm:text-2xl">
-                      Ready to start your cybersecurity journey?
-                    </h2>
-                    <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                      Sign in with your Google account to register for free,
-                      follow the four-week curriculum, and access guided
-                      hands-on labs alongside fellow undergraduate learners.
-                    </p>
-                    <div className="flex flex-wrap gap-3 pt-2">
-                      <Link
-                        href="/register"
-                        className={buttonVariants({ variant: "default" })}
-                      >
-                        Register now
-                        <ArrowRight data-icon="inline-end" />
-                      </Link>
-                      <Link
-                        href="/about"
-                        className={buttonVariants({ variant: "outline" })}
-                      >
-                        <BookOpen data-icon="inline-start" />
-                        About GDGoC NSEC
-                      </Link>
-                    </div>
+            <div className="reveal-card overflow-hidden rounded-2xl border bg-card">
+              <GoogleAccentBar className="rounded-none" />
+              <div className="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-12">
+                <div className="flex flex-col gap-3 lg:col-span-7">
+                  <div className="flex items-center gap-2 text-sm font-medium text-primary">
+                    <Award className="size-4" />
+                    Organised by GDGoC NSEC
                   </div>
+                  <h2 className="text-xl font-medium text-foreground sm:text-2xl">
+                    Ready to start your cybersecurity journey?
+                  </h2>
+                  <p className="max-w-lg text-sm text-muted-foreground">
+                    Sign in with Google to register for free and access weekly
+                    sessions and labs.
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <Link
+                      href="/register"
+                      className={buttonVariants({ variant: "default" })}
+                    >
+                      Register now
+                      <ArrowRight data-icon="inline-end" />
+                    </Link>
+                    <Link
+                      href="/about"
+                      className={buttonVariants({ variant: "outline" })}
+                    >
+                      <BookOpen data-icon="inline-start" />
+                      About GDGoC NSEC
+                    </Link>
+                  </div>
+                </div>
 
-                  <div className="lg:col-span-5">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border bg-card">
-                      <Image
-                        src="/images/gdgoc-nsec-banner.jpg"
-                        alt="GDGoC NSEC student developer community collaborating"
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 1024px) 100vw, 460px"
-                      />
-                    </div>
+                <div className="lg:col-span-5">
+                  <div className="relative aspect-video w-full overflow-hidden rounded-xl border bg-background">
+                    <Image
+                      src="/images/gdgoc-nsec-banner.jpg"
+                      alt="GDGoC NSEC student developer community"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 460px"
+                    />
                   </div>
                 </div>
               </div>

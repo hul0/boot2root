@@ -4,10 +4,8 @@ import Link from "next/link"
 import {
   ArrowRight,
   Calendar,
-  CheckCircle2,
   Compass,
   Flag,
-  GraduationCap,
   ShieldCheck,
   Sparkles,
 } from "lucide-react"
@@ -18,11 +16,11 @@ import { ThemedSpotlightCard } from "@/components/landing/themed-spotlight-card"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 
-const LEARNER_HIGHLIGHTS = [
-  "Open to all undergraduate colleges and disciplines",
-  "Basic computer literacy is the only prerequisite",
-  "Isolated sandbox labs with ethical guidelines",
-  "Guided weekly challenges and live scoreboard",
+const QUICK_TAGS = [
+  "All undergraduates",
+  "No prior experience",
+  "Safe sandbox labs",
+  "Free entry",
 ] as const
 
 export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
@@ -31,12 +29,12 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
       {/* Featured Asymmetric Bento Card */}
       <ThemedSpotlightCard
         spotlightColor="#4285f4"
-        className="reveal-card relative flex flex-col justify-between gap-6 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-6"
+        className="reveal-card relative flex flex-col justify-between gap-5 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5 lg:col-span-5"
       >
         <GoogleAccentBar className="rounded-none" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-6 h-36 w-36 opacity-35"
+          className="pointer-events-none absolute right-0 top-6 h-32 w-32 opacity-30"
           style={{
             backgroundImage:
               "radial-gradient(var(--border) 1.5px, transparent 1.5px)",
@@ -44,42 +42,31 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
           }}
         />
 
-        <div className="flex flex-col gap-5 px-6 pb-6 pt-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="gap-1.5">
-              <Sparkles className="size-3.5 text-[#4285f4]" />
-              Beginner-friendly pathway
-            </Badge>
-            <Badge variant="outline" className="gap-1.5">
-              <GraduationCap className="size-3.5 text-[#34a853]" />
-              Undergraduates
-            </Badge>
-          </div>
+        <div className="flex flex-col gap-4 px-6 pb-6 pt-2">
+          <Badge variant="secondary" className="w-fit gap-1.5">
+            <Sparkles className="size-3.5 text-[#4285f4]" />
+            Beginner-friendly
+          </Badge>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             <h3 className="text-xl font-medium tracking-tight text-foreground sm:text-2xl">
               Built for first-time learners
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Every module starts from plain-English fundamentals before moving
-              into guided reconnaissance, web application testing, and friendly
-              competition.
+              Start with core concepts and progress to guided labs and a live
+              Mini CTF.
             </p>
           </div>
 
-          <ul className="grid gap-2.5 sm:grid-cols-2">
-            {LEARNER_HIGHLIGHTS.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2 rounded-xl border bg-background/80 p-3 text-xs leading-relaxed text-foreground"
-              >
-                <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#34a853]" />
-                <span>{item}</span>
-              </li>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_TAGS.map((tag) => (
+              <Badge key={tag} variant="outline" className="font-normal">
+                {tag}
+              </Badge>
             ))}
-          </ul>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="pt-1">
             <Link
               href="/register"
               className={buttonVariants({ variant: "default", size: "sm" })}
@@ -87,29 +74,23 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
               Join for free
               <ArrowRight data-icon="inline-end" />
             </Link>
-            <Link
-              href="/about"
-              className={buttonVariants({ variant: "ghost", size: "sm" })}
-            >
-              Read programme objectives
-            </Link>
           </div>
         </div>
       </ThemedSpotlightCard>
 
-      {/* 4 Metric Spotlight Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+      {/* 4 Compact Metric Cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
         <ThemedSpotlightCard
           spotlightColor="#4285f4"
-          className="reveal-card flex flex-col justify-between gap-3 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
+          className="reveal-card flex flex-col justify-between gap-2 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
         >
           <div className="h-1 w-full bg-[#4285f4]" aria-hidden="true" />
-          <div className="flex flex-col gap-3 px-5 pb-5 pt-2">
+          <div className="flex flex-col gap-2 px-5 pb-5 pt-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">
-                Programme duration
+                Duration
               </span>
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#e8f0fe] text-[#1a73e8] dark:bg-[#1e3a5f] dark:text-[#8ab4f8]">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-[#e8f0fe] text-[#1a73e8] dark:bg-[#1e3a5f] dark:text-[#8ab4f8]">
                 <Calendar className="size-4" />
               </span>
             </div>
@@ -119,28 +100,25 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
                 duration={1.1}
                 className="text-3xl font-medium tracking-tight text-foreground"
               />
-              <span className="text-sm font-medium text-muted-foreground">
-                weeks
-              </span>
+              <span className="text-sm text-muted-foreground">weeks</span>
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              One live interactive online session each week, from fundamentals
-              to applied security.
+            <p className="text-xs text-muted-foreground">
+              One online session per week
             </p>
           </div>
         </ThemedSpotlightCard>
 
         <ThemedSpotlightCard
           spotlightColor="#34a853"
-          className="reveal-card flex flex-col justify-between gap-3 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
+          className="reveal-card flex flex-col justify-between gap-2 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
         >
           <div className="h-1 w-full bg-[#34a853]" aria-hidden="true" />
-          <div className="flex flex-col gap-3 px-5 pb-5 pt-2">
+          <div className="flex flex-col gap-2 px-5 pb-5 pt-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">
-                Weekly session
+                Session length
               </span>
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#e6f4ea] text-[#1e8e3e] dark:bg-[#193b26] dark:text-[#81c995]">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-[#e6f4ea] text-[#1e8e3e] dark:bg-[#193b26] dark:text-[#81c995]">
                 <Compass className="size-4" />
               </span>
             </div>
@@ -150,28 +128,25 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
                 duration={1.3}
                 className="text-3xl font-medium tracking-tight text-foreground"
               />
-              <span className="text-sm font-medium text-muted-foreground">
-                minutes
-              </span>
+              <span className="text-sm text-muted-foreground">minutes</span>
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Structured mix of core concepts, live tool demos, and guided
-              sandbox labs.
+            <p className="text-xs text-muted-foreground">
+              Theory, demos, and guided labs
             </p>
           </div>
         </ThemedSpotlightCard>
 
         <ThemedSpotlightCard
           spotlightColor="#fbbc05"
-          className="reveal-card flex flex-col justify-between gap-3 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
+          className="reveal-card flex flex-col justify-between gap-2 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
         >
           <div className="h-1 w-full bg-[#fbbc05]" aria-hidden="true" />
-          <div className="flex flex-col gap-3 px-5 pb-5 pt-2">
+          <div className="flex flex-col gap-2 px-5 pb-5 pt-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">
-                Capstone Mini CTF
+                Mini CTF
               </span>
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#fef7e0] text-[#b06000] dark:bg-[#3e3112] dark:text-[#fdd663]">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-[#fef7e0] text-[#b06000] dark:bg-[#3e3112] dark:text-[#fdd663]">
                 <Flag className="size-4" />
               </span>
             </div>
@@ -181,28 +156,25 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
                 duration={1.2}
                 className="text-3xl font-medium tracking-tight text-foreground"
               />
-              <span className="text-sm font-medium text-muted-foreground">
-                hours online
-              </span>
+              <span className="text-sm text-muted-foreground">hours</span>
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Individual Jeopardy-style CTF on CTFd across recon, web security,
-              and forensics.
+            <p className="text-xs text-muted-foreground">
+              Individual Jeopardy CTF on CTFd
             </p>
           </div>
         </ThemedSpotlightCard>
 
         <ThemedSpotlightCard
           spotlightColor="#ea4335"
-          className="reveal-card flex flex-col justify-between gap-3 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
+          className="reveal-card flex flex-col justify-between gap-2 overflow-hidden p-0 transition-transform duration-200 hover:-translate-y-0.5"
         >
           <div className="h-1 w-full bg-[#ea4335]" aria-hidden="true" />
-          <div className="flex flex-col gap-3 px-5 pb-5 pt-2">
+          <div className="flex flex-col gap-2 px-5 pb-5 pt-2">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">
-                Registration fee
+                Registration
               </span>
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#fce8e6] text-[#d93025] dark:bg-[#421f1c] dark:text-[#f28b82]">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-[#fce8e6] text-[#d93025] dark:bg-[#421f1c] dark:text-[#f28b82]">
                 <ShieldCheck className="size-4" />
               </span>
             </div>
@@ -211,9 +183,8 @@ export function StatsBento({ miniCtfHours }: { miniCtfHours: number }) {
                 Free
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Zero registration cost for all enrolled students. No prior
-              cybersecurity experience needed.
+            <p className="text-xs text-muted-foreground">
+              Open to all college students
             </p>
           </div>
         </ThemedSpotlightCard>

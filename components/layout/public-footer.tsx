@@ -45,6 +45,11 @@ export function PublicFooter() {
                   Frequently asked questions
                 </Link>
               </li>
+              <li>
+                <Link href="/sponsor" className="hover:text-foreground">
+                  Sponsor this event
+                </Link>
+              </li>
             </ul>
           </div>
 

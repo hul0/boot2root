@@ -16,7 +16,7 @@ import {
   User,
 } from "lucide-react"
 
-import { GdgocLogo } from "@/components/brand/gdgoc-logo"
+import { Boot2RootFlagIcon } from "@/components/brand/boot2root-flag-icon"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -144,9 +144,11 @@ export function DashboardShell({
               </SheetTrigger>
               <SheetContent side="left" className="w-72">
                 <SheetHeader>
-                  <SheetTitle className="flex items-center gap-2.5 text-left">
-                    <GdgocLogo className="h-5" />
-                    <span>Boot2Root</span>
+                  <SheetTitle className="flex items-center gap-2 text-left">
+                    <Boot2RootFlagIcon className="size-7" />
+                    <span>
+                      boot<span className="text-[#4285f4]">2</span>root
+                    </span>
                   </SheetTitle>
                 </SheetHeader>
                 <div className="mt-6">
@@ -155,11 +157,11 @@ export function DashboardShell({
               </SheetContent>
             </Sheet>
 
-            <Link href="/dashboard" className="flex items-center gap-3">
-              <GdgocLogo className="h-5" />
+            <Link href="/dashboard" className="flex items-center gap-2.5">
+              <Boot2RootFlagIcon className="size-8" />
               <div className="flex flex-col">
                 <span className="text-sm font-medium leading-tight text-foreground">
-                  Boot2Root
+                  boot<span className="text-[#4285f4]">2</span>root
                 </span>
                 <span className="text-xs text-muted-foreground">
                   Participant portal

@@ -26,8 +26,8 @@ export default function AboutPage() {
     <div className="flex min-h-screen flex-col">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6">
-        <div className="mb-10 flex max-w-3xl flex-col gap-3">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6">
+        <div className="mb-8 flex max-w-2xl flex-col gap-2.5">
           <Badge variant="secondary" className="w-fit">
             GDGoC NSEC
           </Badge>
@@ -35,10 +35,9 @@ export default function AboutPage() {
             About Boot2Root
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Boot2Root is a four-week hands-on cybersecurity learning initiative
-            organised by {OFFICIAL_PROGRAMME_INFO.organiser}. It is built to
-            give undergraduate students from any college or academic discipline a
-            clear, structured, and ethical entry point into cybersecurity.
+            Organised by {OFFICIAL_PROGRAMME_INFO.organiser} to give
+            undergraduate students from any discipline a structured, ethical
+            introduction to cybersecurity.
           </p>
         </div>
 
@@ -47,21 +46,16 @@ export default function AboutPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <BookOpen className="size-4 text-primary" />
-                Programme objectives
+                Key objectives
               </CardTitle>
-              <CardDescription>
-                What we aim to help every participant build over four weeks.
-              </CardDescription>
             </CardHeader>
             <CardContent>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2.5">
                 {[
-                  "Introduce participants to practical cybersecurity domains and career pathways.",
-                  "Provide structured exposure to Information Gathering, OSINT, and web security.",
-                  "Provide hands-on exercises in safe, pre-configured training environments.",
-                  "Connect students with experienced practitioners and security researchers.",
-                  "Emphasize responsible disclosure, ethics, and legal authorization standards.",
-                  "Encourage continuing engagement through community discussions and CTF practice.",
+                  "Introduce practical cybersecurity domains and career paths.",
+                  "Teach OSINT, reconnaissance, and web security fundamentals.",
+                  "Provide safe, pre-configured sandbox exercises.",
+                  "Emphasize ethics, scope, and responsible disclosure.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#34a853]" />
@@ -72,37 +66,25 @@ export default function AboutPage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="flex flex-col justify-between">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Shield className="size-4 text-primary" />
-                Ethics and responsible learning
+                Ethics & sandbox safety
               </CardTitle>
-              <CardDescription>
-                Every practical activity takes place inside isolated, authorized
-                training sandboxes.
+              <CardDescription className="leading-relaxed">
+                All exercises take place inside isolated training sandboxes
+                (such as the fictional Nexus Global Tech environment).
+                Registration is free and requires no prior experience.
               </CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground">
-              <p>
-                From Week 1 onward, Boot2Root emphasizes rules of engagement,
-                scope boundaries, and legal authorization. Students practice
-                reconnaissance and web application testing only against
-                dedicated sandbox targets and fictional environments such as
-                Nexus Global Tech.
-              </p>
-              <p>
-                Registration and participation are free of cost, and no prior
-                cybersecurity experience is required.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/register"
-                  className={buttonVariants({ variant: "default" })}
-                >
-                  Join Boot2Root
-                </Link>
-              </div>
+            <CardContent>
+              <Link
+                href="/register"
+                className={buttonVariants({ variant: "default" })}
+              >
+                Join Boot2Root
+              </Link>
             </CardContent>
           </Card>
         </div>

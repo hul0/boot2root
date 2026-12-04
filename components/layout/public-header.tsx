@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
 
-import { GdgocLogo } from "@/components/brand/gdgoc-logo"
+import { Boot2RootFlagIcon } from "@/components/brand/boot2root-flag-icon"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/programme", label: "Programme" },
   { href: "/schedule", label: "Schedule" },
+  { href: "/sponsor", label: "Partners" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
 ] as const
@@ -34,12 +35,12 @@ export function PublicHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center gap-2.5 rounded-lg py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <GdgocLogo />
+          <Boot2RootFlagIcon className="size-8" />
           <div className="flex flex-col">
             <span className="text-base font-medium leading-tight text-foreground">
-              Boot2Root
+              boot<span className="text-[#4285f4]">2</span>root
             </span>
             <span className="text-xs text-muted-foreground">GDGoC NSEC</span>
           </div>
@@ -100,9 +101,11 @@ export function PublicHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader>
-                <SheetTitle className="flex items-center gap-2.5 text-left">
-                  <GdgocLogo className="h-5" />
-                  <span>Boot2Root</span>
+                <SheetTitle className="flex items-center gap-2 text-left">
+                  <Boot2RootFlagIcon className="size-7" />
+                  <span>
+                    boot<span className="text-[#4285f4]">2</span>root
+                  </span>
                 </SheetTitle>
               </SheetHeader>
               <nav
